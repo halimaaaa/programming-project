@@ -2,10 +2,20 @@ import math
 
 
 def printpat():
+    """Print a separator line of 40 dashes."""
     print("-" * 40)
 
 
 def check_ans(choice, correct):
+    """Check if the user's answer matches the correct answer.
+
+    Args:
+        choice (str): User's selected option.
+        correct (str): Correct answer option.
+
+    Returns:
+        int: 1 if correct, 0 if wrong.
+    """
     if choice == correct:
         print("Correct!")
         return 1
@@ -15,16 +25,28 @@ def check_ans(choice, correct):
 
 
 def calc_result(score, total):
+    """Calculate final score and percentage rounded up.
+
+    Args:
+        score (int): Number of correct answers.
+        total (int): Total number of quiz questions.
+
+    Returns:
+        tuple: Final score and percentage.
+    """
     pct = math.ceil((score / total) * 100)
     return score, pct
 
 
+# Display header
 printpat()
 print("MCQ QUIZ SYSTEM")
 printpat()
 
+# Get student name in title case
 student_name = input("Student name: ").title()
 
+# Question bank dictionaries
 q1 = {
     "q": "What is 2 + 2?",
     "a": "A. 3",
@@ -33,6 +55,7 @@ q1 = {
     "d": "D. 6",
     "ans": "C"
 }
+
 q2 = {
     "q": "What is 5 * 2?",
     "a": "A. 10",
@@ -41,6 +64,7 @@ q2 = {
     "d": "D. 15",
     "ans": "A"
 }
+
 q3 = {
     "q": "What is 9 / 3?",
     "a": "A. 2",
@@ -51,6 +75,7 @@ q3 = {
 }
 
 quiz = [q1, q2, q3]
+
 q4 = {
     "q": "What is 6 + 4?",
     "a": "A. 10",
@@ -59,12 +84,14 @@ q4 = {
     "d": "D. 14",
     "ans": "A"
 }
-quiz.append(q4)
 
+# List operations
+quiz.append(q4)
 q1.update({"ans": "B"})
 sample_slice = quiz[0:2]
 quiz.pop()
 
+# Set operations and string join
 topics = {"Math", "Quiz", "Math"}
 topics.add("Test")
 topics.discard("Test")
@@ -74,6 +101,7 @@ print()
 score = 0
 user_answers = []
 
+# Loop through quiz questions
 for i in range(len(quiz)):
     item = quiz[i]
     print(item["q"])
@@ -86,14 +114,17 @@ for i in range(len(quiz)):
     score = score + check_ans(ans, item["ans"])
     print()
 
+# Calculate final results
 final_score, final_pct = calc_result(score, len(quiz))
 
+# Summary dictionary and output
 summary = {"name": student_name, "score": final_score, "pct": final_pct}
 print(summary.get("name"))
 print(user_answers)
 print("Score:", summary["score"], "/", len(quiz))
 print("Percentage:", summary["pct"])
 
+# Pass/Fail condition
 if final_pct >= 50:
     print("Passed")
 else:
